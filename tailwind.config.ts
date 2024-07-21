@@ -20,18 +20,11 @@ const config: Config = {
     themes: [
       {
         light: {
-          primary: "#406fd1",
-          secondary: "#81a4ef",
-          accent: "#3c78f8",
-          neutral: "#142038",
-          "base-100": "#f1f4fa",
-        },
-        dark: {
-          primary: "#2e5bbd",
-          secondary: "#10337e",
-          accent: "#0743c5",
-          neutral: "#132239",
-          "base-100": "#05090f",
+          primary: "#1d5ae0",
+          secondary: "#96c6e4",
+          accent: "#5bb4ec",
+          neutral: "#fcfdfd",
+          "base-100": "#fcfdfd",
         },
       },
     ],

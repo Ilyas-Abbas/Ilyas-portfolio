@@ -19,17 +19,22 @@ const Water = () => {
   }, [controls]);
 
   return (
-    <div className="water min-h-screen flex justify-center bg-[url('/water.jpg')] flex-col lg:flex-row">
-      <motion.div
-        animate={{}}
-        transition={{ ease: "easeOut", duration: 2 }}
-        initial={{ opacity: 0 }}
-        whileInView={{ y: 100, opacity: 1 }}
-      >
-        <Project src="/compte_bancaire.png" />
-        <Project src="/compte_bancaire.png" />
-        <Project src="/compte_bancaire.png" />
-      </motion.div>
+    <div className="bg-primary min-h-screen flex items-center flex-col rounded-b-2xl">
+      <Project
+        src="/camag_sport.png"
+        project_name="Camag sport"
+        dommaine="sport club"
+      />
+      <Project
+        src="/compte_bancaire.png"
+        project_name="GCB SONATRACH"
+        dommaine="sport club"
+      />
+      <Project
+        src="/compte_bancaire.png"
+        project_name="GCB SONATRACH"
+        dommaine="sport club"
+      />
     </div>
   );
 };
