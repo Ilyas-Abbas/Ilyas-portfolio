@@ -37,7 +37,7 @@ export default function Navbar() {
       <div className="flex-1">
         <Link href="/">
           <Image
-            src="/logo_ilyas.png"
+            src="/logo_ilyas.webp"
             alt="ILYAS Logo"
             width={100}
             height={24}
