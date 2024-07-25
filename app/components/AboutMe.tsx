@@ -75,7 +75,7 @@ export default function AboutMe() {
               functional and aesthetically pleasing.
             </motion.p>
             <motion.p variants={textVariant}>
-              When I'm not coding, I enjoy exploring new technologies, reading
+              When I am not coding, I enjoy exploring new technologies, reading
               about the latest industry trends, and working on personal projects
               to further sharpen my skills. I also love spending time outdoors,
               playing sports, or just enjoying the beauty of nature.
