@@ -1,18 +1,66 @@
+"use client";
 import React from "react";
+import { motion } from "framer-motion";
+
+const TextReveal = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <span className="relative overflow-hidden inline-block">
+      <motion.span
+        initial={{ y: "100%" }}
+        animate={{ y: "0%" }}
+        transition={{ duration: 1, ease: "easeOut" }}
+        className="absolute inset-0 bg-gradient-to-b from-transparent via-neutral to-neutral"
+      />
+      <motion.span
+        initial={{ y: "100%" }}
+        animate={{ y: "0%" }}
+        transition={{ duration: 1, ease: "easeOut" }}
+        className="inline-block"
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+};
 
 export default function HeroContact() {
+  const title = "LETS TAKE YOUR BUSINESS TO THE NEXT LEVEL";
+  const paragraph =
+    "I am always excited to take on new challenges and collaborate with " +
+    "clients to bring their visions to life. If you're looking for a " +
+    "reliable, skilled, and passionate web developer, feel free to reach out. " +
+    "Let's create something amazing together!";
+
   return (
-    <div className="min-h-full mt-20">
-      <h1 className="mx-6 text-5xl lg:w-2/5 lg:mx-32">
-        LETS TAKE YOUR BUSINESS TO THE NEXT LEVEL
+    <motion.div
+      className="min-h-full mt-20"
+      initial="hidden"
+      animate="visible"
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            staggerChildren: 0.05,
+          },
+        },
+      }}
+    >
+      <h1 className="mx-6 text-5xl lg:font-bold lg:text-7xl lg:w-7/12 lg:mx-32 flex flex-wrap">
+        {title.split(" ").map((word, index) => (
+          <TextReveal key={index}>{word}&nbsp;</TextReveal>
+        ))}
       </h1>
-      <p className="mx-6 lg:w-2/5 lg:mx-32 py-8">
-        I am always excited to take on new challenges and collaborate with
-        clients to bring their visions to life. If you’re looking for a
-        reliable, skilled, and passionate web developer, feel free to reach out.
-        Let’s create something amazing together!
-      </p>
-      <div className="divider divider-primary w-10/12 mx-auto"></div>
-    </div>
+      <div className="mx-6 lg:w-2/5 lg:mx-32 py-8 flex flex-wrap">
+        {paragraph.split(" ").map((word, index) => (
+          <TextReveal key={index}>{word}&nbsp;</TextReveal>
+        ))}
+      </div>
+      <motion.div
+        className="divider divider-primary w-10/12 mx-auto"
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={{ duration: 1, delay: 1 }}
+      />
+    </motion.div>
   );
 }

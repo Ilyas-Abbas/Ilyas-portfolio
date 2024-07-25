@@ -4,8 +4,7 @@
 
 /* * {
   border: 1px solid red;
-}
- */
+} */
 h1 {
   font-size: 2.5rem;
 
@@ -58,8 +57,9 @@ small {
 }
 
 .water {
-  background-color: #0081d1;
-  background-image: url("https://www.transparenttextures.com/patterns/black-paper.png");
+  background-color: #1d5ae0;
+  background-image: url("https://www.transparenttextures.com/patterns/binding-dark.png");
+  /* This is mostly intended for prototyping; please download the pattern and re-host for production environments. Thank you! */
 }
 
 .sevices {

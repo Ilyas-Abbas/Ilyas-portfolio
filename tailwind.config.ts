@@ -22,7 +22,7 @@ const config: Config = {
         light: {
           primary: "#1d5ae0",
           secondary: "#96c6e4",
-          accent: "#5bb4ec",
+          accent: "#090A0B",
           neutral: "#fcfdfd",
           "base-100": "#fcfdfd",
         },

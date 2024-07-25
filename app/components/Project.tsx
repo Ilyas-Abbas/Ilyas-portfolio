@@ -2,6 +2,7 @@ import Image from "next/image";
 import React from "react";
 import { motion, useAnimation } from "framer-motion";
 import { useEffect } from "react";
+import Link from "next/link";
 
 interface ProjectProps {
   src: string;
@@ -13,22 +14,28 @@ const Project: React.FC<ProjectProps> = ({ src, project_name, dommaine }) => {
   return (
     <motion.div
       animate={{}}
-      transition={{ ease: "easeOut", duration: 2 }}
-      initial={{ opacity: 0 }}
-      whileInView={{ y: 100, opacity: 1 }}
+      transition={{ ease: "easeOut", duration: 1.5 }}
+      initial={{ y: 150, opacity: 0 }}
+      whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true }}
-      className=" bg-primary text-neutral max-w-2xl my-40 mx-6"
+      className="water bg-primary text-neutral max-w-7xl mb-72 mx-6 lg:flex lg:flex-row-reverse"
     >
       <figure>
         <img className="rounded" src={src} alt="Album" />
       </figure>
-      <div className="p-2">
+      <div className="p-2 lg:pr-36 lg:pl-12 lg:flex lg:flex-col lg:justify-center">
         <h4>{project_name}</h4>
         <p className="p-2">{dommaine}</p>
-        <div className=" justify-end pt-1">
-          <div className="badge badge-outline mr-2">Fashion</div>
+        <Link href={"https://camagsport.com/"}>
+          <button className="btn btn-accent text-neutral btn-sm w-1/3 lg:w-1/2 mt-4">
+            Visit site
+          </button>
+        </Link>
+
+        {/* <div className=" justify-end pt-1">
+          <div className="badge badge-outline mr-2">visit site</div>
           <div className="badge badge-outline">Products</div>
-        </div>
+        </div> */}
       </div>
     </motion.div>
   );

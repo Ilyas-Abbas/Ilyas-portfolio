@@ -24,10 +24,10 @@ export default function HeroDescription() {
     <div className="hero bg-neutral">
       <div className="hero-content flex-col lg:flex-row-reverse ">
         <motion.img
-          src="https://img.daisyui.com/images/stock/photo-1635805737707-575885ab0820.webp"
+          src="/hero.webp"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="max-w-xl rounded shadow-2xl lg:mr-48"
+          className="max-w-32 lg:max-w-56 rounded shadow-2xl lg:mr-48"
         />
         <div className="">
           <motion.h2
@@ -49,16 +49,17 @@ export default function HeroDescription() {
             enhance user experience, boost key metrics and achieve digital
             leadership.
           </motion.p>
-          <motion.button
-            initial={{ y: 0, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ ease: "easeOut", duration: 1, delay: 0.7 }}
-            viewport={{ once: true }}
-            whileHover={{ scale: 1.1 }}
-            className="btn btn-primary mt-4"
-          >
-            <Link href="/Contact">Get in touch</Link>
-          </motion.button>{" "}
+          <Link href="/Contact">
+            <motion.button
+              initial={{ y: 0, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ ease: "easeOut", duration: 1, delay: 0.7 }}
+              viewport={{ once: true }}
+              className="btn btn-primary mt-4"
+            >
+              Get in touch
+            </motion.button>
+          </Link>
         </div>
       </div>
     </div>
