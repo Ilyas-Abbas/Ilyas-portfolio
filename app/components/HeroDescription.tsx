@@ -36,16 +36,16 @@ export default function HeroDescription() {
             animate="animate"
             className="lg:font-medium lg:w-2/3 "
           >
-            Professanal clean development
+            Professional clean development
           </motion.h2>
           <motion.p
             variants={smallTextVariant}
             initial="initial"
             animate="animate"
             viewport={{ once: true }}
-            className="py-6 lg:w-2/3 text-base"
+            className="py-6 lg:w-2/3 text-xs md:text-base"
           >
-            I create intuitive design for websites and apps, helping businesses
+            I create intuitive design for websites and apps, helping businesses
             enhance user experience, boost key metrics and achieve digital
             leadership.
           </motion.p>
@@ -55,7 +55,7 @@ export default function HeroDescription() {
               animate={{ y: 0, opacity: 1 }}
               transition={{ ease: "easeOut", duration: 1, delay: 0.7 }}
               viewport={{ once: true }}
-              className="btn btn-primary mt-4"
+              className="btn btn-primary md:mt-4"
             >
               Get in touch
             </motion.button>

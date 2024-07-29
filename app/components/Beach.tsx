@@ -12,14 +12,14 @@ const BigTextVariant = {
 const Beach = () => {
   return (
     <motion.div className="beach min-h-screen">
-      <motion.h1
+      <motion.h2
         variants={BigTextVariant}
         initial="initial"
         animate="animate"
         className="lg:text-8xl font-semibold flex justify-center m-1 ml-6 lg:m-16"
       >
         ILYAS ABBAS
-      </motion.h1>
+      </motion.h2>
       <HeroDescription />
     </motion.div>
   );

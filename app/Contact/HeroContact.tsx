@@ -33,7 +33,7 @@ export default function HeroContact() {
 
   return (
     <motion.div
-      className="min-h-full mt-20"
+      className="min-h-full md:mt-20"
       initial="hidden"
       animate="visible"
       variants={{
@@ -45,12 +45,12 @@ export default function HeroContact() {
         },
       }}
     >
-      <h1 className="mx-6 text-5xl lg:font-bold lg:text-7xl lg:w-7/12 lg:mx-32 flex flex-wrap">
+      <h1 className="mx-6 text-4xl lg:font-bold lg:text-7xl lg:w-7/12 lg:mx-32 flex flex-wrap">
         {title.split(" ").map((word, index) => (
           <TextReveal key={index}>{word}&nbsp;</TextReveal>
         ))}
       </h1>
-      <div className="mx-6 lg:w-2/5 lg:mx-32 py-8 flex flex-wrap">
+      <div className="mx-6 lg:w-2/5 lg:mx-32 pt-6 pb-4 md:py-8 flex flex-wrap">
         {paragraph.split(" ").map((word, index) => (
           <TextReveal key={index}>{word}&nbsp;</TextReveal>
         ))}
