@@ -35,11 +35,6 @@ const Water = () => {
         project_name="GCB SONATRACH"
         dommaine="web application for bank account management for SONATRACH."
       />
-      <Project
-        src="/compte_bancaire.webp"
-        project_name="GCB SONATRACH"
-        dommaine="web application for bank account management for SONATRACH."
-      />
     </div>
   );
 };

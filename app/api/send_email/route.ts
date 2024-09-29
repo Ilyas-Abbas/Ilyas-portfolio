@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   try {
     await transporter.sendMail({
       from: "abbasilyas364@gmail.com",
-      to: "abbasilyas364@gmail.com",
+      to: "ilyas.abbas.dev@gmail.com",
       subject: `New message from ${name}`,
       text: `
         Name: ${name}
