@@ -1,5 +1,4 @@
 "use client";
-// components/Water.tsx
 import { motion, useAnimation } from "framer-motion";
 import { useEffect } from "react";
 import Project from "./Project";
@@ -29,11 +28,14 @@ const Water = () => {
         src="/camag_sport.webp"
         project_name="Camag sport"
         dommaine="a web site for the sports club camag sport based on montereal."
+        showVisitButton={true}
+        visitUrl="https://camagsport.com/"
       />
       <Project
         src="/compte_bancaire.webp"
         project_name="GCB SONATRACH"
         dommaine="web application for bank account management for SONATRACH."
+        showVisitButton={false}
       />
     </div>
   );

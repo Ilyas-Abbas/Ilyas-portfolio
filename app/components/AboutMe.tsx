@@ -56,8 +56,8 @@ export default function AboutMe() {
         <div className="hero-content flex-col lg:flex-row">
           <motion.img
             variants={textVariant}
-            src="https://img.daisyui.com/images/stock/photo-1635805737707-575885ab0820.webp"
-            className="max-w-sm rounded shadow-2xl lg:mr-32"
+            src="/mern-dev-img.png"
+            className="max-w-sm rounded lg:mr-32"
           />
           <motion.div
             variants={containerVariant}
