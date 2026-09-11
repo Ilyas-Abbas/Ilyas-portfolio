@@ -9,6 +9,11 @@ const BigTextVariant = {
   animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
 };
 
+const subTitleVariant = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut", delay: 0.2 } },
+};
+
 const Beach = () => {
   return (
     <motion.div className="beach min-h-screen">
@@ -20,6 +25,14 @@ const Beach = () => {
       >
         ILYAS ABBAS
       </motion.h2>
+      <motion.p
+        variants={subTitleVariant}
+        initial="initial"
+        animate="animate"
+        className="lg:text-xl flex justify-center m-1 ml-6 lg:m-16 text-center"
+      >
+        Computer Vision Engineer | AI & Software Developer
+      </motion.p>
       <HeroDescription />
     </motion.div>
   );

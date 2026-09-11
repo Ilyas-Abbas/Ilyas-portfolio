@@ -22,13 +22,7 @@ const smallTextVariant = {
 export default function HeroDescription() {
   return (
     <div className="hero bg-neutral">
-      <div className="hero-content flex-col lg:flex-row-reverse ">
-        <motion.img
-          src="/hero.webp"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="max-w-32 lg:max-w-56 rounded shadow-2xl lg:mr-48"
-        />
+      <div className="hero-content flex-col lg:flex-row-reverse">
         <div className="">
           <motion.h2
             variants={BigTextVariant}
@@ -36,7 +30,7 @@ export default function HeroDescription() {
             animate="animate"
             className="lg:font-medium lg:w-2/3 "
           >
-            Professional clean development
+            Computer Vision Engineer | AI & Software Developer
           </motion.h2>
           <motion.p
             variants={smallTextVariant}
@@ -45,9 +39,7 @@ export default function HeroDescription() {
             viewport={{ once: true }}
             className="py-6 lg:w-2/3 text-xs md:text-base"
           >
-            I create intuitive design for websites and apps, helping businesses
-            enhance user experience, boost key metrics and achieve digital
-            leadership.
+            I build intelligent systems that combine computer vision, machine learning, and modern web development to solve complex real-world problems.
           </motion.p>
           <Link href="/Contact">
             <motion.button

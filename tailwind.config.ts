@@ -6,12 +6,20 @@ const config: Config = {
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+  darkMode: "class",
   theme: {
     extend: {
+      colors: {
+        accent: {
+          blue: "#3b82f6",
+          cyan: "#06b6d4",
+          indigo: "#6366f1",
+          emerald: "#10b981",
+        },
+      },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+        "hero-glow": "radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99,102,241,0.15), rgba(255,255,255,0))",
       },
     },
   },
@@ -19,15 +27,18 @@ const config: Config = {
   daisyui: {
     themes: [
       {
-        light: {
-          primary: "#1d5ae0",
-          secondary: "#96c6e4",
-          accent: "#090A0B",
-          neutral: "#fcfdfd",
-          "base-100": "#fcfdfd",
+        dark: {
+          primary: "#6366f1",
+          secondary: "#06b6d4",
+          accent: "#3b82f6",
+          neutral: "#0f172a",
+          "base-100": "#090d16",
+          "base-200": "#0f172a",
+          "base-300": "#1e293b",
         },
       },
     ],
   },
 };
 export default config;
+

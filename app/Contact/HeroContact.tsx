@@ -24,11 +24,11 @@ const TextReveal = ({ children }: { children: React.ReactNode }) => {
 };
 
 export default function HeroContact() {
-  const title = "LETS TAKE YOUR BUSINESS TO THE NEXT LEVEL";
+  const title = "LETS BUILD INTELLIGENT SOLUTIONS TOGETHER";
   const paragraph =
     "I am always excited to take on new challenges and collaborate with " +
     "clients to bring their visions to life. If you're looking for a " +
-    "reliable, skilled, and passionate web developer, feel free to reach out. " +
+    "reliable, skilled, and passionate computer vision engineer and AI developer, feel free to reach out. " +
     "Let's create something amazing together!";
 
   return (

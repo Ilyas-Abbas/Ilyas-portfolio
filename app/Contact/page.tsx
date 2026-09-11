@@ -1,12 +1,10 @@
 import React from "react";
-import HeroContact from "./HeroContact";
-import Form from "./Form";
+import ContactSection from "../components/ContactSection";
 
-export default function page() {
+export default function ContactPage() {
   return (
-    <div>
-      <HeroContact />
-      <Form />
+    <div className="pt-24 min-h-screen bg-[#090d16]">
+      <ContactSection />
     </div>
   );
 }

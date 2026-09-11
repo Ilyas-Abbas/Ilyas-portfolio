@@ -33,10 +33,10 @@ export default function AboutMe() {
       viewport={{ once: true }}
     >
       <motion.h2 variants={textVariant} className="flex justify-center">
-        SOFTWARE ENGINEER,
+        COMPUTER VISION ENGINEER,
       </motion.h2>
       <motion.h2 variants={textVariant} className="flex justify-center">
-        WEB DEVELOPER
+        AI & SOFTWARE DEVELOPER
       </motion.h2>
       <motion.div
         variants={textVariant}
@@ -46,39 +46,26 @@ export default function AboutMe() {
         variants={textVariant}
         className="flex justify-center mx-4 text-center"
       >
-        I am a computer science graduate looking to use my skills to help you
-        with your business
+        Master&apos;s in Computer Vision student at USTHB with experience in AI, machine learning, and full-stack web development
       </motion.p>
       <motion.div
         variants={containerVariant}
         className="hero bg-neutral mb-24 mt-12"
       >
         <div className="hero-content flex-col lg:flex-row">
-          <motion.img
-            variants={textVariant}
-            src="/mern-dev-img.png"
-            className="max-w-sm rounded lg:mr-32"
-          />
           <motion.div
             variants={containerVariant}
-            className="mx-4 lg:w-1/2 lg:ml-24"
+            className="mx-4 lg:w-2/3 lg:ml-24"
           >
             <motion.h2 variants={textVariant} className=" ">
               About me
             </motion.h2>
             <motion.p variants={textVariant} className="py-6">
-              I believe in a client-centric approach, where communication and
-              collaboration are key. I take the time to understand your business
-              goals and objectives, ensuring that the solutions I provide are
-              perfectly aligned with your vision. My aim is to not only meet but
-              exceed your expectations, delivering a final product that is both
-              functional and aesthetically pleasing.
+              I&apos;m currently pursuing a Master&apos;s in Computer Vision at USTHB (2024-2026) after completing my Bachelor&apos;s in Information Systems &amp; Software Engineering. My research focuses on multimodal AI systems, combining computer vision, OCR, and vision-language models for real-world applications like fraud detection.
             </motion.p>
+
             <motion.p variants={textVariant}>
-              When I am not coding, I enjoy exploring new technologies, reading
-              about the latest industry trends, and working on personal projects
-              to further sharpen my skills. I also love spending time outdoors,
-              playing sports, or just enjoying the beauty of nature.
+              I have experience working with companies like Alliance Assurances, Sonatrach, and Camag Sport, building everything from internal web applications to AI-powered fraud detection systems. I specialize in Python, PyTorch, OpenCV, YOLO, and modern web technologies like Next.js and Django.
             </motion.p>
             <Link href="/Contact">
               <motion.button

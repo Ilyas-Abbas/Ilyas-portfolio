@@ -66,7 +66,7 @@ export default function Services() {
           whileInView="animate"
           viewport={{ once: true }}
         >
-          Web Development
+          Computer Vision & AI
         </motion.h3>
         <motion.p
           variants={smallTextVariant}
@@ -74,10 +74,7 @@ export default function Services() {
           whileInView="animate"
           viewport={{ once: true }}
         >
-          I specialize in creating high-performance, visually stunning websites
-          that are tailored to meet your unique business needs. From responsive
-          design to seamless user experience, I ensure that your website not
-          only looks great but also functions flawlessly on all devices.
+          I develop intelligent systems using computer vision, object detection (YOLO), OCR, and vision-language models (CLIP, SigLIP). My experience includes building multimodal AI pipelines for fraud detection and document analysis.
         </motion.p>
         <motion.h3
           variants={BigTextVariant}
@@ -85,7 +82,7 @@ export default function Services() {
           whileInView="animate"
           viewport={{ once: true }}
         >
-          Web Design
+          Machine Learning
         </motion.h3>
         <motion.p
           variants={smallTextVariant}
@@ -93,9 +90,7 @@ export default function Services() {
           whileInView="animate"
           viewport={{ once: true }}
         >
-          I design user-centric websites that enhance your brand and drive
-          business goals. Clean typography and minimal layouts have my full
-          attention to create a compelling online presence.
+          I build and deploy ML models using PyTorch, TensorFlow, and Scikit-learn. From data preprocessing to model training and deployment, I create end-to-end machine learning solutions for real-world problems.
         </motion.p>
         <motion.h3
           variants={BigTextVariant}
@@ -103,7 +98,7 @@ export default function Services() {
           whileInView="animate"
           viewport={{ once: true }}
         >
-          SEO
+          Full-Stack Web Development
         </motion.h3>
         <motion.p
           variants={smallTextVariant}
@@ -111,9 +106,7 @@ export default function Services() {
           whileInView="animate"
           viewport={{ once: true }}
         >
-          Beyond crafting visually memorable websites, I also optimize your
-          online presence to elevate your visibility in search rankings so your
-          voices can be heard in the digital landscape.
+          I create modern web applications using Next.js, React, Django, and FastAPI. I specialize in building responsive, performant applications with clean architecture and seamless user experiences.
         </motion.p>
       </div>
     </motion.div>
