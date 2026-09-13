@@ -21,29 +21,16 @@ const experiences: ExperienceItem[] = [
     role: "Final Year Project Intern",
     period: "Feb 2026 – Jun 2026",
     subtitle: "Master's thesis: Multimodal AI System for Automobile Insurance Fraud Detection",
-    highlightBadge: "Master's Thesis Project",
+    highlightBadge: "Master's Thesis",
     bullets: [
-      "Designed and built an end-to-end fraud detection pipeline combining object detection, OCR, and vision-language models.",
+      "Designed and built an end-to-end fraud detection pipeline for automobile insurance claims, combining object detection, OCR, and vision-language models.",
       "Applied YOLOv8/v11 for vehicle damage and document detection, and PaddleOCR/EasyOCR for text extraction from claim documents.",
       "Developed video continuity checks using SIFT, ORB, RANSAC, and LoFTR to identify potential manipulation and reused footage.",
       "Developed vision-language consistency checks using CLIP/SigLIP to compare claim descriptions against submitted images.",
       "Built an LLM-based extraction module to structure information from French-language expert reports.",
-      "Developed an Evidence Fusion Engine to combine multiple fraud indicators into a unified risk severity score, presenting the system to an academic jury."
+      "Developed an Evidence Fusion Engine to combine multiple fraud indicators into a unified risk severity score, and presented the system to an academic jury."
     ],
-    skills: ["YOLOv8/v11", "CLIP / SigLIP", "PaddleOCR", "SIFT / LoFTR", "LLM Extraction", "Evidence Fusion", "PyTorch", "Python"]
-  },
-  {
-    id: "freelance",
-    company: "SAWEM & Bladi News",
-    role: "Freelance Software Developer",
-    period: "2025 – Present",
-    subtitle: "Contract work for a Canadian-Algerian client",
-    highlightBadge: "Client Contract",
-    bullets: [
-      "SAWEM Marketplace: Designing and developing SAWEM, a modern Algerian marketplace platform centered around user-to-user negotiation, connecting buyers, sellers, and service providers.",
-      "Bladi News Platform: Designing and developing Bladi News, an AI-enhanced Algerian news platform unifying multi-source coverage into a streamlined reading experience."
-    ],
-    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "FastAPI / Node.js", "PostgreSQL", "AI Processing"]
+    skills: ["YOLOv8/v11", "CLIP / SigLIP", "PaddleOCR / EasyOCR", "SIFT / ORB / LoFTR", "LLM Extraction", "Evidence Fusion Engine", "PyTorch", "Python"]
   },
   {
     id: "sonatrach",
@@ -53,23 +40,34 @@ const experiences: ExperienceItem[] = [
     location: "Algiers, Algeria",
     bullets: [
       "Built a full-stack internal web application with Django and Oracle DB to manage the lifecycle of corporate bank accounts.",
-      "Implemented role-based access control (RBAC) and full CRUD functionality for secure, compliant data management.",
-      "Automated generation of official bank documentation, reducing manual document preparation and streamlining financial workflows."
+      "Implemented role-based access control (RBAC) and full CRUD functionality for secure and efficient data management.",
+      "Automated generation of official bank documentation, reducing manual document preparation and streamlining financial processing."
     ],
     skills: ["Django", "Oracle DB", "Python", "Full-Stack Web", "RBAC", "Document Automation"]
   },
   {
     id: "camag",
-    company: "Camag Sport",
+    company: "Academy Camag Sport – Canada",
     role: "Web Developer",
     period: "2023",
-    location: "Canada",
     bullets: [
-      "Built a responsive sports-club website using Next.js and TailwindCSS, featuring member registration, club schedules, and contact modules.",
-      "Integrated a digital registration system that replaced legacy paperwork for member sign-ups.",
-      "Centralized club news, timetables, and user registrations in a single platform to improve information access."
+      "Built a responsive sports-club website using Next.js and TailwindCSS, including member registration, schedules, club information, and contact functionality.",
+      "Integrated a digital registration system, replacing manual paperwork for member sign-ups.",
+      "Centralized club news, schedules, and registrations in a single platform to improve access to information for members."
     ],
     skills: ["Next.js", "Tailwind CSS", "React", "JavaScript", "Digital Registration"]
+  },
+  {
+    id: "freelance",
+    company: "Contract work for a Canadian-Algerian client",
+    role: "Software Developer",
+    period: "2025 – Present",
+    highlightBadge: "Client Contract",
+    bullets: [
+      "Designing and developing a modern Algerian marketplace platform centered around user-to-user negotiation, connecting people looking to buy, sell, offer, or find services and opportunities.",
+      "Designing and developing an AI-enhanced Algerian news platform that unifies coverage from diverse sources into a streamlined and engaging reading experience."
+    ],
+    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "FastAPI / Node.js", "PostgreSQL", "AI Processing"]
   }
 ];
 

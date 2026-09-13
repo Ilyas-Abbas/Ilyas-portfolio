@@ -32,7 +32,6 @@ export default function Navbar() {
   const navLinks = [
     { name: "Experience", href: "#experience", icon: Briefcase },
     { name: "Skills", href: "#skills", icon: Cpu },
-    { name: "Projects", href: "#projects", icon: Code2 },
     { name: "Education", href: "#education", icon: GraduationCap },
     { name: "Contact", href: "#contact", icon: Mail },
   ];
@@ -75,7 +74,7 @@ export default function Navbar() {
                 Ilyas Abbas
               </span>
               <span className="text-xs text-slate-400 font-medium">
-                CV &amp; AI Engineer
+                AI Engineer
               </span>
             </div>
           </Link>
@@ -97,7 +96,7 @@ export default function Navbar() {
           {/* Right Action CTA */}
           <div className="hidden md:flex items-center gap-3">
             <a
-              href="https://github.com/llyas-Abbas"
+              href="https://github.com/Ilyas-Abbas"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 text-slate-400 hover:text-white hover:bg-slate-800/80 rounded-lg transition-colors border border-transparent hover:border-slate-700"
@@ -146,7 +145,7 @@ export default function Navbar() {
           })}
           <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between">
             <a
-              href="https://github.com/llyas-Abbas"
+              href="https://github.com/Ilyas-Abbas"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2 text-slate-300 hover:text-white text-sm"

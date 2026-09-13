@@ -25,7 +25,7 @@ export default function HeroSection() {
             {/* Availability Badge */}
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-medium text-slate-300 backdrop-blur-md shadow-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Available for AI &amp; Computer Vision Projects</span>
+              <span>Available for AI, Image Processing &amp; Software Projects</span>
             </div>
 
             {/* Main Headline */}
@@ -34,13 +34,13 @@ export default function HeroSection() {
                 Ilyas Abbas
               </h1>
               <p className="text-xl sm:text-2xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-400 to-indigo-300">
-                Computer Vision Engineer &amp; AI Developer
+                AI Engineer | Image Processing &amp; Software Development
               </p>
             </div>
 
             {/* Direct Bio Summary */}
             <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl font-normal">
-              Master&apos;s candidate in Computer Vision at USTHB. I design and build end-to-end multimodal AI pipelines, vision-language systems (YOLOv8/v11, CLIP, OCR), and high-performance full-stack web applications using Next.js, Django, and FastAPI.
+              Master&apos;s candidate in Computer Vision at USTHB. I design and build end-to-end multimodal AI pipelines, vision-language systems (YOLOv8/v11, CLIP, OCR), and full-stack software applications using Next.js, Django, and FastAPI.
             </p>
 
             {/* Quick Location & Link Badges */}
@@ -57,30 +57,30 @@ export default function HeroSection() {
                 ilyas.abbas.dev@gmail.com
               </a>
               <a
-                href="https://github.com/llyas-Abbas"
+                href="https://github.com/Ilyas-Abbas"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 bg-slate-900/50 px-3 py-1.5 rounded-md border border-slate-800/60 hover:text-white hover:border-slate-700 transition-colors"
               >
                 <GithubIcon className="w-3.5 h-3.5 text-slate-300" />
-                github.com/llyas-Abbas
+                github.com/Ilyas-Abbas
               </a>
             </div>
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-4">
               <a
-                href="#projects"
+                href="#experience"
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl shadow-lg shadow-indigo-600/25 transition-all duration-200"
               >
-                Explore Projects
+                View Experience
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
-                href="#experience"
+                href="#contact"
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-slate-200 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-slate-700 transition-all duration-200"
               >
-                View Experience
+                Get in Touch
               </a>
             </div>
 
@@ -97,7 +97,7 @@ export default function HeroSection() {
               <div>
                 <h3 className="text-white font-semibold text-base mb-1">Computer Vision</h3>
                 <p className="text-slate-400 text-xs leading-relaxed">
-                  YOLOv8/v11, PaddleOCR, SIFT/LoFTR video continuity &amp; CLIP vision-language checks.
+                  YOLOv8/v11, PaddleOCR/EasyOCR, SIFT/LoFTR video continuity &amp; CLIP/SigLIP checks.
                 </p>
               </div>
             </div>
@@ -108,9 +108,9 @@ export default function HeroSection() {
                 <Code className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-white font-semibold text-base mb-1">Full-Stack Web</h3>
+                <h3 className="text-white font-semibold text-base mb-1">Software Dev</h3>
                 <p className="text-slate-400 text-xs leading-relaxed">
-                  Next.js, Django, FastAPI, React, Tailwind CSS, Oracle DB, PostgreSQL.
+                  Next.js, Django, FastAPI, React, Laravel, Node.js, Oracle DB, PostgreSQL.
                 </p>
               </div>
             </div>

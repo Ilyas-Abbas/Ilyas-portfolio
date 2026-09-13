@@ -11,9 +11,9 @@ const fontSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Ilyas Abbas | Computer Vision Engineer & AI Developer",
+  title: "Ilyas Abbas | AI Engineer | Image Processing & Software Development",
   description:
-    "Portfolio of Ilyas Abbas, Computer Vision Engineer and AI & Software Developer specializing in Multimodal AI systems, Deep Learning, and Full-Stack Engineering.",
+    "Portfolio of Ilyas Abbas, AI Engineer specializing in Image Processing, Computer Vision, Deep Learning, and Software Development.",
 };
 
 export default function RootLayout({

@@ -37,11 +37,11 @@ const projects: ProjectItem[] = [
     isFeatured: true
   },
   {
-    id: "sawem",
-    title: "SAWEM Algerian Marketplace Platform",
+    id: "marketplace",
+    title: "Modern Algerian Marketplace Platform",
     category: ["All", "Full-Stack Web", "Freelance"],
     company: "Canadian-Algerian Client Contract",
-    description: "Designing and developing SAWEM, a modern Algerian marketplace platform centered around user-to-user negotiation, connecting users buying, selling, offering, or searching for services.",
+    description: "Designing and developing a modern Algerian marketplace platform centered around user-to-user negotiation, connecting users buying, selling, offering, or searching for services.",
     features: [
       "User-to-user real-time negotiation and transaction workflow",
       "Categorized listings for goods, services, and local opportunities",
@@ -52,8 +52,8 @@ const projects: ProjectItem[] = [
     isFeatured: true
   },
   {
-    id: "bladi-news",
-    title: "Bladi News AI-Enhanced Aggregator",
+    id: "news-platform",
+    title: "AI-Enhanced Algerian News Platform",
     category: ["All", "AI & Computer Vision", "Full-Stack Web", "Freelance"],
     company: "Canadian-Algerian Client Contract",
     description: "AI-enhanced Algerian news platform that aggregates and unifies multi-source coverage into a streamlined, high-performance reading environment.",

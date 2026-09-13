@@ -22,7 +22,7 @@ export default function Footer() {
           <div className="flex flex-col items-center md:items-start text-center md:text-left">
             <span className="font-bold text-white text-lg tracking-tight">Ilyas Abbas</span>
             <span className="text-xs text-indigo-400 font-medium">
-              Computer Vision Engineer &amp; AI Developer
+              AI Engineer | Image Processing &amp; Software Development
             </span>
             <span className="text-xs text-slate-500 mt-1 flex items-center gap-1">
               <MapPin className="w-3 h-3 text-slate-500" />
@@ -34,7 +34,6 @@ export default function Footer() {
           <div className="flex items-center gap-6 text-xs font-medium text-slate-400">
             <a href="#experience" className="hover:text-white transition-colors">Experience</a>
             <a href="#skills" className="hover:text-white transition-colors">Skills</a>
-            <a href="#projects" className="hover:text-white transition-colors">Projects</a>
             <a href="#education" className="hover:text-white transition-colors">Education</a>
             <a href="#contact" className="hover:text-white transition-colors">Contact</a>
           </div>
@@ -42,7 +41,7 @@ export default function Footer() {
           {/* Social Icons & Scroll Top */}
           <div className="flex items-center gap-3">
             <a
-              href="https://github.com/llyas-Abbas"
+              href="https://github.com/Ilyas-Abbas"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:text-white hover:border-slate-700 transition-colors"

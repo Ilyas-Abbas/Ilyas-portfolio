@@ -126,14 +126,14 @@ export default function ContactSection() {
               <span className="text-xs text-slate-400 font-medium block">Online Profiles</span>
               <div className="flex flex-col gap-2">
                 <a
-                  href="https://github.com/llyas-Abbas"
+                  href="https://github.com/Ilyas-Abbas"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-slate-700 text-xs font-medium text-slate-300 hover:text-white transition-colors"
                 >
                   <span className="flex items-center gap-2">
                     <GithubIcon className="w-4 h-4 text-indigo-400" />
-                    github.com/llyas-Abbas
+                    github.com/Ilyas-Abbas
                   </span>
                 </a>
                 <a

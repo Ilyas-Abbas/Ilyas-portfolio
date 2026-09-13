@@ -1,7 +1,6 @@
 import HeroSection from "./components/HeroSection";
 import ExperienceSection from "./components/ExperienceSection";
 import SkillsSection from "./components/SkillsSection";
-import ProjectsSection from "./components/ProjectsSection";
 import EducationSection from "./components/EducationSection";
 import ContactSection from "./components/ContactSection";
 
@@ -11,9 +10,9 @@ export default function Home() {
       <HeroSection />
       <ExperienceSection />
       <SkillsSection />
-      <ProjectsSection />
       <EducationSection />
       <ContactSection />
     </main>
   );
 }
+
