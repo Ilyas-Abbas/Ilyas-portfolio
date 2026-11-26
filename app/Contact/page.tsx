@@ -3,7 +3,7 @@ import ContactSection from "../components/ContactSection";
 
 export default function ContactPage() {
   return (
-    <div className="pt-24 min-h-screen bg-[#090d16]">
+    <div className="pt-16 min-h-screen">
       <ContactSection />
     </div>
   );

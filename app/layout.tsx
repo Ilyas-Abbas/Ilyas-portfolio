@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
-const fontSans = Plus_Jakarta_Sans({
+const fontSans = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
   variable: "--font-sans",
+  axes: ["opsz", "wdth"],
+});
+
+const fontMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
@@ -22,8 +28,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html className="dark scroll-smooth" lang="en">
-      <body className={`${fontSans.className} bg-[#090d16] text-slate-100 min-h-screen flex flex-col antialiased selection:bg-indigo-500/20 selection:text-indigo-300`}>
+    <html lang="en" className={`${fontSans.variable} ${fontMono.variable}`}>
+      <body className="font-sans bg-paper text-ink min-h-screen flex flex-col">
         <Navbar />
         <div className="flex-1">{children}</div>
         <Footer />
@@ -31,4 +37,3 @@ export default function RootLayout({
     </html>
   );
 }
-

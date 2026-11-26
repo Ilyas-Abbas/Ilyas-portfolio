@@ -1,151 +1,112 @@
 "use client";
-import React from "react";
-import { ArrowRight, MapPin, Mail, Eye, Code, ShieldCheck, Terminal } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import Detection from "./Detection";
 
-// Inline GitHub SVG Icon for guaranteed compatibility
-const GithubIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
-  <svg className={className} fill="currentColor" viewBox="0 0 24 24">
-    <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-  </svg>
-);
+// Things the thesis system actually looks for inside an insurance claim.
+const objects = [
+  { text: "dented bumper", label: "damage", score: 0.91, x: "8%", y: "10%", size: "text-2xl" },
+  { text: "constat amiable", label: "document", score: 0.88, x: "42%", y: "27%", size: "text-xl" },
+  { text: "04127 119 16", label: "plate", score: 0.94, x: "12%", y: "44%", size: "text-lg font-mono" },
+  { text: "frame 214 = frame 87", label: "reused_footage", score: 0.63, x: "30%", y: "60%", size: "text-base font-mono" },
+  { text: "“rear impact”", label: "clip_mismatch", score: 0.41, x: "50%", y: "76%", size: "text-xl italic" },
+];
+
+function ScanFrame() {
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (reduce) return;
+    const id = setInterval(() => setActive((a) => (a + 1) % objects.length), 2200);
+    return () => clearInterval(id);
+  }, [reduce]);
+
+  return (
+    <figure className="w-full">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-ink text-paper sm:aspect-[5/4] lg:aspect-[4/5]">
+        {objects.map((o, i) => {
+          const isActive = i === active;
+          return (
+            <span
+              key={o.text}
+              className={`absolute whitespace-nowrap transition-colors duration-300 ${o.size} ${
+                isActive ? "text-paper" : "text-paper/35"
+              }`}
+              style={{ left: o.x, top: o.y }}
+            >
+              {o.text}
+              {isActive && (
+                <motion.span
+                  layoutId="scan-box"
+                  aria-hidden
+                  className="pointer-events-none absolute -inset-x-3 -inset-y-2 border-2 border-signal"
+                  transition={{ type: "spring", stiffness: 260, damping: 28 }}
+                >
+                  <span className="absolute -left-[2px] -top-[1.3rem] bg-signal px-1.5 py-0.5 font-mono text-[11px] not-italic leading-none text-paper">
+                    {o.label} {o.score.toFixed(2)}
+                  </span>
+                </motion.span>
+              )}
+            </span>
+          );
+        })}
+        <div className="absolute inset-x-0 bottom-0 flex justify-between px-4 py-3 font-mono text-[11px] text-paper/50">
+          <span>claim_0412.jpg</span>
+          <span>
+            {active + 1}/{objects.length} detections
+          </span>
+        </div>
+      </div>
+      <figcaption className="mt-3 max-w-sm text-sm text-muted">
+        A few of the things my thesis system looks for when it reads a car insurance claim.
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function HeroSection() {
   return (
-    <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
-      {/* Background glow and subtle mesh pattern */}
-      <div className="absolute inset-0 bg-hero-glow pointer-events-none" />
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-indigo-600/5 blur-3xl rounded-full pointer-events-none" />
+    <section className="mx-auto max-w-6xl px-5 pb-20 pt-28 sm:px-8 lg:pb-28 lg:pt-32">
+      <div className="grid grid-cols-1 items-end gap-14 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-7">
+          <h1 className="pt-8 text-[clamp(3.5rem,10vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.04em] [font-stretch:85%]">
+            <Detection label="person" score={0.97} delay={0.3} immediate>
+              <span className="block">Ilyas</span>
+              <span className="block">Abbas</span>
+            </Detection>
+          </h1>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Main Hero Text (Cols 1-7) */}
-          <div className="lg:col-span-7 flex flex-col items-start space-y-6">
-            
-            {/* Availability Badge */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-medium text-slate-300 backdrop-blur-md shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Available for AI, Image Processing &amp; Software Projects</span>
-            </div>
+          <p className="mt-10 max-w-[30ch] text-xl leading-snug sm:text-2xl">
+            I teach machines to read photos, documents and video, then build the
+            software that puts them to work.
+          </p>
 
-            {/* Main Headline */}
-            <div className="space-y-2">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
-                Ilyas Abbas
-              </h1>
-              <p className="text-xl sm:text-2xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-400 to-indigo-300">
-                AI Engineer | Image Processing &amp; Software Development
-              </p>
-            </div>
+          <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-muted">
+            AI engineer in Algiers with a Master&apos;s in Computer Vision from USTHB.
+            Equally at home in PyTorch and in Next.js.
+          </p>
 
-            {/* Direct Bio Summary */}
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl font-normal">
-              Master&apos;s candidate in Computer Vision at USTHB. I design and build end-to-end multimodal AI pipelines, vision-language systems (YOLOv8/v11, CLIP, OCR), and full-stack software applications using Next.js, Django, and FastAPI.
-            </p>
-
-            {/* Quick Location & Link Badges */}
-            <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-400 pt-1">
-              <span className="flex items-center gap-1.5 bg-slate-900/50 px-3 py-1.5 rounded-md border border-slate-800/60">
-                <MapPin className="w-3.5 h-3.5 text-indigo-400" />
-                Algiers, Algeria
-              </span>
-              <a
-                href="mailto:ilyas.abbas.dev@gmail.com"
-                className="flex items-center gap-1.5 bg-slate-900/50 px-3 py-1.5 rounded-md border border-slate-800/60 hover:text-indigo-300 hover:border-slate-700 transition-colors"
-              >
-                <Mail className="w-3.5 h-3.5 text-cyan-400" />
-                ilyas.abbas.dev@gmail.com
-              </a>
-              <a
-                href="https://github.com/Ilyas-Abbas"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 bg-slate-900/50 px-3 py-1.5 rounded-md border border-slate-800/60 hover:text-white hover:border-slate-700 transition-colors"
-              >
-                <GithubIcon className="w-3.5 h-3.5 text-slate-300" />
-                github.com/Ilyas-Abbas
-              </a>
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-4">
-              <a
-                href="#experience"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl shadow-lg shadow-indigo-600/25 transition-all duration-200"
-              >
-                View Experience
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-slate-200 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-slate-700 transition-all duration-200"
-              >
-                Get in Touch
-              </a>
-            </div>
-
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a
+              href="#experience"
+              className="bg-ink px-6 py-3.5 text-sm font-medium text-paper transition-transform hover:bg-signal active:translate-y-px"
+            >
+              See the work
+            </a>
+            <a
+              href="mailto:ilyas.abbas.dev@gmail.com"
+              className="text-sm font-medium underline decoration-signal decoration-2 underline-offset-[6px] hover:text-signal"
+            >
+              Write to me
+            </a>
           </div>
+        </div>
 
-          {/* Key Specs Card Grid (Cols 8-12) */}
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            
-            {/* Card 1: Multimodal AI */}
-            <div className="glass-card-interactive p-5 rounded-2xl flex flex-col justify-between space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
-                <Eye className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-white font-semibold text-base mb-1">Computer Vision</h3>
-                <p className="text-slate-400 text-xs leading-relaxed">
-                  YOLOv8/v11, PaddleOCR/EasyOCR, SIFT/LoFTR video continuity &amp; CLIP/SigLIP checks.
-                </p>
-              </div>
-            </div>
-
-            {/* Card 2: Full-Stack Web */}
-            <div className="glass-card-interactive p-5 rounded-2xl flex flex-col justify-between space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
-                <Code className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-white font-semibold text-base mb-1">Software Dev</h3>
-                <p className="text-slate-400 text-xs leading-relaxed">
-                  Next.js, Django, FastAPI, React, Laravel, Node.js, Oracle DB, PostgreSQL.
-                </p>
-              </div>
-            </div>
-
-            {/* Card 3: Research & Industry */}
-            <div className="glass-card-interactive p-5 rounded-2xl flex flex-col justify-between space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-white font-semibold text-base mb-1">Alliance Assurances</h3>
-                <p className="text-slate-400 text-xs leading-relaxed">
-                  Master thesis: Multimodal AI system for automobile insurance fraud detection.
-                </p>
-              </div>
-            </div>
-
-            {/* Card 4: Education */}
-            <div className="glass-card-interactive p-5 rounded-2xl flex flex-col justify-between space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
-                <Terminal className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-white font-semibold text-base mb-1">USTHB Algiers</h3>
-                <p className="text-slate-400 text-xs leading-relaxed">
-                  Master&apos;s in Computer Vision (2024–2026) &amp; Bachelor&apos;s in IS &amp; Software Eng.
-                </p>
-              </div>
-            </div>
-
-          </div>
-
+        <div className="lg:col-span-5">
+          <ScanFrame />
         </div>
       </div>
     </section>
   );
 }
-

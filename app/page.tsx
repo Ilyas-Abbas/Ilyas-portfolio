@@ -6,7 +6,7 @@ import ContactSection from "./components/ContactSection";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#090d16] text-slate-100 selection:bg-indigo-500/20 selection:text-indigo-300">
+    <main>
       <HeroSection />
       <ExperienceSection />
       <SkillsSection />
@@ -15,4 +15,3 @@ export default function Home() {
     </main>
   );
 }
-
