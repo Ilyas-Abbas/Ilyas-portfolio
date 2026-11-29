@@ -1,0 +1,8 @@
+# Single-package repo. `packages` is required by pnpm 9 (Vercel may use it).
+packages:
+  - .
+
+# Its postinstall only re-downloads a native binding that is already
+# installed as an optional dependency, so the script is not needed.
+allowBuilds:
+  unrs-resolver: false
