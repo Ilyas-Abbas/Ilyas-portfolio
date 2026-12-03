@@ -57,7 +57,7 @@ const jobs: Job[] = [
     id: "camag",
     company: "Academy Camag Sport, Canada",
     role: "Web Developer",
-    period: "2023 - now",
+    period: "2023",
     location: "Montréal, remote",
     bullets: [
       "Built the website of a Montréal soccer, boxing and karate academy for children, teens and adults, with a page per sport, coaches, facilities, gallery, announcements and the Saturday schedule.",
