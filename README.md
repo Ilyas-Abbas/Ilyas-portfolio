@@ -1,29 +1,50 @@
-## Ilyas's portfolio
+# Ilyas Abbas: portfolio
 
-This project uses **pnpm** (version pinned in `package.json` → `packageManager`).
+The source of my personal site, live at **[ilyas-abbas-portfolio.vercel.app](https://ilyas-abbas-portfolio.vercel.app)**.
+
+I'm a computer vision and full-stack engineer, and my Master's thesis was about checking car insurance
+claims against their photos. So the site borrows the look of an object detector: names and headlines get
+bounding boxes with a class label and a confidence score, and the hero cycles through the kinds of things
+the thesis system looks for in a claim (a dented bumper, an accident report, a plate number, reused video frames).
+
+## What's on the page
+
+One page, five sections: who I am, the work I've done (client projects and the thesis), skills,
+education, and a contact form that emails me. There's also `/Contact`, which shows the form on its own.
+
+## Stack
+
+- Next.js 14 (App Router) and TypeScript
+- Tailwind CSS 3, with five colours: `paper`, `ink`, `muted`, `line` and an orange `signal`
+- Framer Motion for the animations. The detection boxes and the hero hold still when the visitor has reduced motion turned on.
+- Bricolage Grotesque and JetBrains Mono, loaded with `next/font`
+- Nodemailer, sending the contact form through Gmail
+
+## Run it
+
+You need Node 20 or newer and pnpm (the version is pinned in `package.json`).
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev     # http://localhost:3001
+pnpm build
+pnpm lint
 ```
 
-Open [http://localhost:3001](http://localhost:3001) with your browser to see the result.
+The contact form needs two variables in `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+EMAIL_USER=you@gmail.com
+EMAIL_PASS=your-gmail-app-password   # an app password, not your account password
+```
 
-Fonts (Bricolage Grotesque and JetBrains Mono) are loaded with [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts).
+Without them the rest of the site works, but sending the form shows an error.
 
-## Learn More
+## Where things live
 
-To learn more about Next.js, take a look at the following resources:
+- `app/page.tsx`: the order of the sections
+- `app/components/`: one file per section, plus `Detection.tsx`, the bounding-box wrapper used across the page
+- `app/api/send_email/route.ts`: the contact form endpoint
+- `tailwind.config.ts`: the colours and fonts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+It's deployed on Vercel, with `EMAIL_USER` and `EMAIL_PASS` set in the project's environment variables.
