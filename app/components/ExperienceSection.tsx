@@ -3,11 +3,11 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const pipeline = [
-  { verb: "Detect", what: "Vehicle damage and claim documents", tools: "YOLOv8 / v11" },
-  { verb: "Read", what: "Text pulled from scanned claim paperwork", tools: "PaddleOCR, EasyOCR" },
-  { verb: "Check the footage", what: "Cuts, reused frames and manipulated video", tools: "SIFT, ORB, RANSAC, LoFTR" },
-  { verb: "Compare", what: "Does the written description match the photos?", tools: "CLIP, SigLIP" },
-  { verb: "Parse", what: "Structure from French expert reports", tools: "LLM extraction" },
+  { verb: "Detect", what: "Vehicle damage, make and colour", tools: "YOLOv8 / v11" },
+  { verb: "Read", what: "Licence plates and VINs", tools: "PaddleOCR, EasyOCR" },
+  { verb: "Check the footage", what: "Cut or reused footage", tools: "SIFT, ORB, LoFTR, RANSAC" },
+  { verb: "Parse", what: "Damage facts pulled from French expert reports", tools: "LLM extraction" },
+  { verb: "Verify", what: "Each fact checked against the claim photos: 89.3% accuracy on a human-verified test set", tools: "Vision-language models, SigLIP" },
   { verb: "Decide", what: "Every signal fused into one risk severity score", tools: "Evidence Fusion Engine" },
 ];
 
@@ -19,19 +19,26 @@ type Job = {
   location?: string;
   bullets: string[];
   stack: string[];
+  links?: { label: string; href: string }[];
 };
 
 const jobs: Job[] = [
   {
     id: "freelance",
     company: "Contract work, Canadian-Algerian client",
-    role: "Software Developer",
-    period: "2025 - now",
+    role: "Full-Stack Developer",
+    period: "Aug 2025 - now",
+    location: "Remote",
     bullets: [
-      "Designing and developing a modern Algerian marketplace platform centered around user-to-user negotiation, connecting people looking to buy, sell, offer, or find services and opportunities.",
-      "Designing and developing an AI-enhanced Algerian news platform that unifies coverage from diverse sources into a streamlined and engaging reading experience.",
+      "123 Bledna: an Algerian news portal for readers at home and abroad, with news by category, daily newspaper covers, events, videos and a directory of public services. Available in Arabic, French and English.",
+      "Its AI-enhanced news feed unifies coverage from many Algerian sources into short, readable summaries, alongside events, curated videos and a community forum.",
+      "SAWEM: designing and developing a modern Algerian marketplace platform centered around user-to-user negotiation, connecting people looking to buy, sell, offer, or find services and opportunities.",
     ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "FastAPI / Node.js", "PostgreSQL"],
+    stack: ["Laravel 12", "React 19", "TypeScript", "Inertia SSR", "PostgreSQL", "Meilisearch", "Railway"],
+    links: [
+      { label: "123bledna.com", href: "https://123bledna.com" },
+      { label: "SAWEM preview", href: "https://web-production-ea243.up.railway.app" },
+    ],
   },
   {
     id: "sonatrach",
@@ -40,23 +47,24 @@ const jobs: Job[] = [
     period: "Feb - May 2024",
     location: "Algiers",
     bullets: [
-      "Built a full-stack internal web application with Django and Oracle DB to manage the lifecycle of corporate bank accounts.",
-      "Implemented role-based access control (RBAC) and full CRUD functionality for secure and efficient data management.",
-      "Automated generation of official bank documentation, reducing manual document preparation and streamlining financial processing.",
+      "Built an internal Django + Oracle web app managing the full lifecycle of corporate bank accounts (opening, update, closure) through a multi-step validation workflow.",
+      "Role-based access for five roles.",
+      "Automatic PDF generation of official bank requests with ReportLab, replacing manual preparation.",
     ],
-    stack: ["Django", "Oracle DB", "Python", "RBAC"],
+    stack: ["Django", "Oracle DB", "Python", "ReportLab"],
   },
   {
     id: "camag",
     company: "Academy Camag Sport, Canada",
     role: "Web Developer",
-    period: "2023",
+    period: "2023 - now",
+    location: "Montréal, remote",
     bullets: [
-      "Built a responsive sports-club website using Next.js and TailwindCSS, including member registration, schedules, club information, and contact functionality.",
-      "Integrated a digital registration system, replacing manual paperwork for member sign-ups.",
-      "Centralized club news, schedules, and registrations in a single platform to improve access to information for members.",
+      "Built the website of a Montréal soccer, boxing and karate academy for children, teens and adults, with a page per sport, coaches, facilities, gallery, announcements and the Saturday schedule.",
+      "Online registration with email confirmation, replacing paper sign-up forms.",
     ],
     stack: ["Next.js", "Tailwind CSS", "React"],
+    links: [{ label: "camagsport.com", href: "https://camagsport.com" }],
   },
 ];
 
@@ -106,6 +114,17 @@ function JobRow({ job, open, onToggle }: { job: Job; open: boolean; onToggle: ()
               <p className="font-mono text-xs leading-relaxed text-muted">
                 {job.stack.join(", ")}
                 {job.location && <span className="mt-2 block">{job.location}</span>}
+                {job.links?.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 block text-ink underline decoration-signal underline-offset-4 hover:text-signal"
+                  >
+                    {l.label} ↗
+                  </a>
+                ))}
               </p>
             </div>
           </motion.div>
@@ -130,7 +149,7 @@ export default function ExperienceSection() {
             <h3 className="mt-3 text-3xl font-semibold leading-tight tracking-tight">
               Alliance Assurances
             </h3>
-            <p className="mt-1 text-muted">Final Year Project Intern, Master&apos;s thesis</p>
+            <p className="mt-1 text-muted">AI Engineer Intern, Master&apos;s thesis</p>
           </div>
           <div className="lg:col-span-8">
             <p className="text-2xl leading-snug md:text-[1.75rem]">
@@ -138,8 +157,11 @@ export default function ExperienceSection() {
               looking at the photos, the paperwork and the video all at once.
             </p>
             <p className="mt-5 max-w-[62ch] leading-relaxed text-muted">
-              Designed and built end to end, from detection models to the scoring engine, and
-              presented to an academic jury. Here is what happens to a claim on its way through:
+              Built on 5,148 real expert assessments and 40,000+ claim photos, with a
+              1,246-sample verified dataset I assembled to train and benchmark the verifier.
+              Delivered as a full product: FastAPI + PostgreSQL backend, a Next.js reviewer
+              dashboard with a risk-ranked queue, and a Flutter app for field experts. Here is
+              what happens to a claim on its way through:
             </p>
           </div>
         </article>

@@ -86,6 +86,19 @@ export default function ContactSection() {
                 </a>
               </dd>
             </div>
+            <div>
+              <dt className="font-mono text-xs text-muted">LinkedIn</dt>
+              <dd className="mt-1 text-base">
+                <a
+                  href="https://www.linkedin.com/in/ilyas-abbas-dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-signal"
+                >
+                  linkedin.com/in/ilyas-abbas-dev
+                </a>
+              </dd>
+            </div>
             <p className="max-w-[32ch] pt-4 leading-relaxed text-muted">
               Computer vision work, research collaboration or a full-stack build. Tell me what you
               have and I&apos;ll tell you honestly whether I can help.

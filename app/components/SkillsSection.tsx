@@ -4,17 +4,17 @@ const groups: { name: string; note: string; items: string[] }[] = [
   {
     name: "Seeing",
     note: "computer vision",
-    items: ["OpenCV", "YOLO v8 & v11", "CLIP", "SigLIP", "PaddleOCR", "EasyOCR", "SIFT", "LoFTR", "RANSAC"],
+    items: ["OpenCV", "YOLO v8 & v11", "CLIP", "SigLIP", "PaddleOCR", "EasyOCR", "SIFT", "ORB", "LoFTR", "RANSAC"],
   },
   {
     name: "Learning",
     note: "machine learning",
-    items: ["PyTorch", "TensorFlow", "Scikit-learn"],
+    items: ["PyTorch", "TensorFlow", "Scikit-learn", "Vision-language models", "LLM APIs"],
   },
   {
     name: "Building",
     note: "web & software",
-    items: ["Next.js", "React", "Django", "FastAPI", "Node.js", "Laravel", "Tailwind CSS", "shadcn"],
+    items: ["Next.js", "React", "Inertia.js", "Django", "FastAPI", "Node.js", "Laravel", "Tailwind CSS", "shadcn"],
   },
   {
     name: "Writing",
@@ -24,7 +24,7 @@ const groups: { name: string; note: string; items: string[] }[] = [
   {
     name: "Storing & running",
     note: "data, systems, tools",
-    items: ["PostgreSQL", "Oracle DB", "MySQL", "MongoDB", "Linux", "Docker", "Git", "TCP/IP", "Network security"],
+    items: ["PostgreSQL", "Oracle DB", "MySQL", "MongoDB", "Meilisearch", "Linux", "Docker", "Git", "Railway", "TCP/IP", "Network security"],
   },
 ];
 

@@ -17,9 +17,9 @@ const fontMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ilyas Abbas | AI Engineer | Image Processing & Software Development",
+  title: "Ilyas Abbas | AI Engineer | Computer Vision & Full-Stack Development",
   description:
-    "Portfolio of Ilyas Abbas, AI Engineer specializing in Image Processing, Computer Vision, Deep Learning, and Software Development.",
+    "Portfolio of Ilyas Abbas, AI engineer with a Master's in Computer Vision who ships complete products: detection models and vision-language pipelines on real insurance data, and production web platforms.",
 };
 
 export default function RootLayout({
